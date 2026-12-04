@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI invoice reader demo | Turtle Data Labs</title>
+<style>
+:root{--page:#f6f7f9;--surface:#fff;--ink:#0b1220;--ink2:#4b5568;--line:#e1e6ee;--accent:#0a7f5a;--wash:#e7f6f0;--bad:#b3261e;--badwash:#fdecea;--warn:#8a5a00;--warnwash:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:20px;margin:0}.sub{color:var(--ink2);font-size:13px}
+.badge{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink2);background:var(--surface)}
+.cols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.pick{flex:1 1 220px}.paper{flex:2 1 380px}.out{flex:2 1 340px}
+h2{font-size:15px;margin:0 0 10px}
+.inv{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer;min-height:44px}
+.inv[aria-pressed="true"]{border-color:var(--accent);background:var(--wash)}
+.inv b{display:block}
+.doc{border:1px solid var(--line);border-radius:6px;padding:26px;background:#fff;font-family:Georgia,"Times New Roman",serif;color:#1c1c1c}
+.doc h3{margin:0;font-size:22px}.doc .r{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.doc table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.doc th{text-align:left;border-bottom:2px solid #1c1c1c;padding:6px 4px}.doc td{padding:6px 4px;border-bottom:1px solid #ddd}
+.doc .n{text-align:right}
+.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 18px;background:var(--accent);color:#fff;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.5;cursor:default}
+.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.f{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:14px 0;font-size:14px}
+.f div:nth-child(odd){color:var(--ink2)}
+.f div:nth-child(even){font-weight:600;min-height:21px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.ic{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.ok .ic{background:var(--wash);color:var(--accent)}.no .ic{background:var(--badwash);color:var(--bad)}.wa .ic{background:var(--warnwash);color:var(--warn)}
+.res{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:600}
+.res.ok{background:var(--wash);color:#075e43}.res.no{background:var(--badwash);color:var(--bad)}.res.wa{background:var(--warnwash);color:var(--warn)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.foot{color:var(--ink2);font-size:13px;margin-top:18px;max-width:820px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>AI invoice reader</h1><div class="sub">Northfield Supply Co. &middot; accounts payable</div></div>
+    <span class="badge">Demo &middot; sample data, not a real company</span>
+  </div>
+  <div class="cols">
+    <div class="card pick"><h2>1. Pick an invoice</h2><div id="list"></div><div class="sub">In real use these arrive by email, upload or phone photo.</div></div>
+    <div class="card paper"><h2>2. The invoice as received</h2><div id="doc"></div></div>
+    <div class="card out">
+      <h2>3. What the AI reads and checks</h2>
+      <button class="btn" id="read">Read this invoice</button>
+      <div class="f" id="fields"></div>
+      <div id="checks"></div>
+      <div id="result"></div>
+      <div class="act" id="act"></div>
+      <div class="sub" id="done" role="status"></div>
+    </div>
+  </div>
+  <p class="foot">This demo uses three sample invoices with pre-set results, so you can see the flow without uploading anything. In a real project the AI reads your own invoices, checks them against your purchase orders and payment history, and a person approves each one. Built by Turtle Data Labs. <a href="../">Back to the website</a></p>
+</div>
+<script>
+const INV=[
+ {v:"Apex Freight LLC",addr:"410 Dock Road, Elizabeth, NJ",no:"INV-20931",date:"Nov 12, 2026",due:"Dec 12, 2026",po:"PO-1187",
+  lines:[["Freight, Newark to Edison, 6 pallets",1,3900],["Fuel surcharge",1,640],["Liftgate service",1,320]],
+  checks:[["ok","Vendor is on your approved list."],["ok","Total matches purchase order PO-1187 ($4,860.00)."],["no","Already paid. Payment P-5521 on Nov 12 was for the same vendor, invoice number and amount."]],
+  res:["no","Hold: possible duplicate payment"]},
+ {v:"Garden State Paper Co.",addr:"88 Mill Lane, Paterson, NJ",no:"GSP-7742",date:"Nov 18, 2026",due:"Dec 18, 2026",po:"PO-1203",
+  lines:[["Corrugated boxes, 18x12x10",2000,3.4],["Packing tape, 48 rolls",50,62],["Kraft paper rolls",40,60]],
+  checks:[["ok","Vendor is on your approved list."],["wa","Total is $500.00 above purchase order PO-1203 ($11,800.00). Kraft paper was ordered at 30 rolls, billed at 40."],["ok","No earlier payment found for this invoice."]],
+  res:["wa","Review: amount is higher than the purchase order"]},
+ {v:"Coastal Utilities",addr:"PO Box 5500, Trenton, NJ",no:"CU-118-2026",date:"Nov 20, 2026",due:"Dec 05, 2026",po:"None (utility bill)",
+  lines:[["Electricity, Edison warehouse, Oct 20 to Nov 19",1,1710],["Delivery charges",1,270]],
+  checks:[["ok","Vendor is on your approved list."],["ok","Utility bills do not need a purchase order. Amount is within 5% of last month ($1,912.00)."],["ok","No earlier payment found for this invoice."]],
+  res:["ok","Ready to approve"]}
+];
+let cur=0,timers=[];
+const $=id=>document.getElementById(id);
+const usd=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const total=i=>i.lines.reduce((s,l)=>s+l[1]*l[2],0);
+const sym={ok:"&#10003;",no:"&#10005;",wa:"!"};
+function show(){
+  timers.forEach(clearTimeout);timers=[];
+  const i=INV[cur];
+  $("list").innerHTML=INV.map((x,k)=>'<button class="inv" aria-pressed="'+(k===cur)+'" data-k="'+k+'"><b>'+x.v+'</b><span class="sub">'+x.no+' &middot; '+usd(total(x))+'</span></button>').join("");
+  document.querySelectorAll(".inv").forEach(b=>b.onclick=()=>{cur=+b.dataset.k;show();});
+  $("doc").innerHTML='<div class="doc"><div class="r"><div><h3>'+i.v+'</h3><div>'+i.addr+'</div></div><div style="text-align:right"><b>INVOICE</b><br>'+i.no+'<br>'+i.date+'</div></div>'+
+   '<p><b>Bill to:</b> Northfield Supply Co., 25 Commerce Way, Newark, NJ<br><b>Purchase order:</b> '+i.po+'<br><b>Payment due:</b> '+i.due+'</p>'+
+   '<table><tr><th>Description</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr>'+
+   i.lines.map(l=>'<tr><td>'+l[0]+'</td><td class="n">'+l[1].toLocaleString()+'</td><td class="n">'+usd(l[2])+'</td><td class="n">'+usd(l[1]*l[2])+'</td></tr>').join("")+
+   '<tr><td colspan="3" class="n"><b>Total due</b></td><td class="n"><b>'+usd(total(i))+'</b></td></tr></table><div style="font-size:13px">Thank you for your business.</div></div>';
+  $("fields").innerHTML=["Vendor","Invoice number","Invoice date","Due date","Purchase order","Total"].map(l=>'<div>'+l+'</div><div></div>').join("");
+  $("checks").innerHTML="";$("result").innerHTML="";$("act").innerHTML="";$("done").textContent="";
+  $("read").disabled=false;$("read").textContent="Read this invoice";
+}
+$("read").onclick=()=>{
+  const i=INV[cur],vals=[i.v,i.no,i.date,i.due,i.po,usd(total(i))],cells=$("fields").querySelectorAll("div:nth-child(even)");
+  $("read").disabled=true;$("read").textContent="Reading...";
+  vals.forEach((v,k)=>timers.push(setTimeout(()=>{cells[k].textContent=v;},350*(k+1))));
+  i.checks.forEach((c,k)=>timers.push(setTimeout(()=>{$("checks").insertAdjacentHTML("beforeend",'<div class="chk '+c[0]+'"><div class="ic" aria-hidden="true">'+sym[c[0]]+'</div><div>'+c[1]+'</div></div>');},2400+500*k)));
+  timers.push(setTimeout(()=>{
+    $("read").textContent="Done";
+    $("result").innerHTML='<div class="res '+i.res[0]+'">'+i.res[1]+'</div>';
+    $("act").innerHTML='<button class="btn" id="ap">Approve for payment</button><button class="btn ghost" id="ho">Hold and ask vendor</button>';
+    $("ap").onclick=()=>{$("done").textContent="Approved. In real use this would go to your accounting system.";};
+    $("ho").onclick=()=>{$("done").textContent="On hold. In real use the AI would draft an email to the vendor for you to send.";};
+  },4100));
+};
+show();
+</script>
+</body>
+</html>
