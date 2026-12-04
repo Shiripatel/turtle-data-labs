@@ -7,208 +7,197 @@
 <meta name="description" content="Turtle Data Labs builds dashboards, AI workflows, websites and custom apps for small and mid-size businesses. Fixed prices and clear timelines.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
+:root{--ink:#0b1220;--ink2:#4b5568;--line:#e1e6ee;--bg:#fff;--soft:#f5f7fa;--navy:#0b1220;--navy2:#101a2c;--nline:#24324a;--pale:#b8c2d3;--g:#0a7f5a;--g2:#075e43;--mint:#6ee7b7;--wash:#e7f6f0}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B1220;background:#FFFFFF;line-height:1.55}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.12;letter-spacing:-.01em}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.1;letter-spacing:-.01em}
 p{margin:0}
-ul{margin:0;padding-left:20px}
-a{color:#0A7F5A}a:hover{color:#075E43}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.row{display:flex;flex-wrap:wrap;gap:24px}
-.card{flex:1 1 250px;min-width:0;background:#FFFFFF;border:1px solid #E1E6EE;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px}
-.dark{background:#101A2C;border-color:#24324A;color:#FFFFFF}
-.btn{display:inline-block;background:#0A7F5A;color:#FFFFFF;font-weight:600;padding:14px 22px;border-radius:8px;text-decoration:none}
-.btn:hover{background:#075E43;color:#FFFFFF}
-.ghost{display:inline-block;border:1px solid #3A4A66;color:#FFFFFF;font-weight:600;padding:13px 22px;border-radius:8px;text-decoration:none}
-.ghost:hover{border-color:#6EE7B7;color:#6EE7B7}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0A7F5A}
-.price{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700}
-.muted{color:#4B5568}
-.soft{color:#B8C2D3}
-.ico{width:44px;height:44px;border-radius:10px;background:#E7F6F0;color:#0A7F5A;display:flex;align-items:center;justify-content:center}
-.sec{padding-top:88px;padding-bottom:16px;display:flex;flex-direction:column;gap:36px}
-.nav a{color:#D7DEEA;text-decoration:none;font-weight:500}
-.nav a:hover{color:#6EE7B7}
+a{color:var(--g)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;background:var(--g);color:#fff;font-weight:600;padding:14px 22px;border-radius:8px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--g2);transform:translateY(-2px)}
+.ghost{background:transparent;border:1px solid #3a4a66;color:#fff}
+.ghost:hover{background:transparent;border-color:var(--mint);color:var(--mint)}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);color:#fff}
+nav.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:#fff;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.links a{color:#d7deea;text-decoration:none;font-weight:500}
+.links a:hover{color:var(--mint)}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:44px;padding-top:64px;padding-bottom:84px}
+.hero h1{font-size:clamp(38px,5.2vw,64px)}
+.swap{color:var(--mint);display:inline-block;transition:opacity .3s}
+.shot{flex:1 1 440px;min-width:0;background:#1a2740;border:1px solid #2b3b57;border-radius:14px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);transition:transform .3s;display:block}
+.shot:hover{transform:translateY(-6px) scale(1.01)}
+.shot img{display:block;width:100%;height:auto;border-radius:8px}
+section{padding:80px 0 0}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.head h2{font-size:clamp(28px,3.6vw,40px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 18px;border-radius:999px;min-height:44px;transition:all .15s}
+.chip:hover{border-color:var(--g)}
+.chip[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
+.panel{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.box{flex:1 1 260px;min-width:0;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.before{background:var(--soft)}
+.after{background:var(--wash)}
+.fix{background:var(--navy);color:#fff}
+.box .lab{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.after .lab{color:var(--g)}.fix .lab{color:var(--mint)}
+.box .big{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;line-height:1.25}
+.fix a{color:var(--mint);font-weight:600}
+.calc{background:var(--soft);border-radius:18px;padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.calc .in{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.calc label{display:flex;flex-direction:column;gap:8px;font-weight:600}
+.calc label span b{color:var(--g)}
+input[type=range]{width:100%;accent-color:var(--g);height:28px}
+.calc .res{flex:1 1 300px;min-width:0;background:var(--navy);color:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:6px}
+.num{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,54px);font-weight:700;color:var(--mint);line-height:1}
+.pale{color:var(--pale)}.muted{color:var(--ink2)}
+.dark{background:var(--navy);color:#fff;margin-top:80px;padding:80px 0}
+.tabs{display:inline-flex;border:1px solid var(--nline);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--pale);padding:12px 20px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed="true"]{background:var(--g);color:#fff}
+.tabs.light{border-color:var(--line)}.tabs.light button{color:var(--ink2)}.tabs.light button[aria-pressed="true"]{color:#fff}
+.frame{border:1px solid var(--nline);border-radius:14px;overflow:hidden;background:#fff}
+.frame iframe{display:block;width:100%;height:680px;border:0}
+.steps{display:flex;flex-wrap:wrap;gap:20px}
+.step{flex:1 1 240px;min-width:0;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateY(-4px);border-color:var(--g)}
+.step .n{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--g)}
+.cards{display:flex;flex-wrap:wrap;gap:16px}
+.pc{flex:1 1 190px;min-width:0;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.pc:hover{transform:translateY(-4px);border-color:var(--g)}
+.pc .p{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700}
+.pc.hl{border:2px solid var(--g)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{margin-top:8px;color:var(--ink2)}
+.cta{background:var(--navy);color:#fff;border-radius:18px;padding:52px 32px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+footer{border-top:1px solid var(--line);margin-top:80px}
+footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn:hover,.shot:hover,.step:hover,.pc:hover{transform:none}}
+@media (max-width:640px){.links a:not(.btn){display:none}.frame iframe{height:560px}}
 </style>
 </head>
 <body>
-<div style="width: 100%">
 
-<div style="background: #0B1220; color: #FFFFFF">
-<header class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px">
-<div style="display: flex; align-items: center; gap: 10px">
-<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15 2 26 8.5v13L15 28 4 21.5v-13z"/><path d="M15 9l5.5 3.2v6.4L15 21.8l-5.500-3.200v-6.400z"/><path d="M15 2v7M26 8.5l-5.500 3.700M26 21.500l-5.500-2.900M15 28v-6.200M4 21.500l5.500-2.900M4 8.500l5.500 3.700"/></svg>
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Turtle Data Labs</div>
-</div>
-<nav class="nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px">
-<a href="#services">Services</a>
-<a href="#work">Our work</a>
-<a href="#pricing">Pricing</a>
-<a href="#how">How it works</a>
-<a href="#contact" class="btn" style="padding: 10px 16px; color: #FFFFFF">Book a free check-up</a>
-</nav>
-</header>
+<nav class="top"><div class="wrap">
+<a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15 2 26 8.5v13L15 28 4 21.5v-13z"/><path d="M15 9l5.5 3.2v6.4L15 21.8l-5.5-3.2v-6.4z"/><path d="M15 2v7M26 8.5l-5.5 3.7M26 21.5l-5.5-2.9M15 28v-6.2M4 21.5l5.5-2.9M4 8.5l5.5 3.7"/></svg>Turtle Data Labs</a>
+<div class="links"><a href="#fix">What we fix</a><a href="#try">Try it</a><a href="#pricing">Pricing</a><a href="#contact" class="btn" style="padding:10px 16px;color:#fff">Free check-up</a></div>
+</div></nav>
 
-<section class="wrap" style="padding-top: 72px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div class="eyebrow" style="color: #6EE7B7">Data, AI and software for growing businesses</div>
-<h1 style="font-size: clamp(38px, 5vw, 62px)">Your business data, finally working for you.</h1>
-<p class="soft" style="font-size: 19px; max-width: 560px">We build dashboards, AI workflows, websites and custom apps for small and mid-size businesses. Fixed prices, clear timelines, and numbers you can trust.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#contact" class="btn">Book a free check-up</a>
-<a href="#work" class="ghost">See a live demo</a>
+<header class="hero" id="top"><div class="wrap">
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<div class="eyebrow" style="color:var(--mint)">Data, AI and software for small business</div>
+<h1>Stop doing <span class="swap" id="swap">reports</span> by hand.</h1>
+<p class="pale" style="font-size:19px;max-width:520px">We build the systems that do it for you. Fixed price. Weeks, not months.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px"><a href="#try" class="btn">Try a live demo</a><a href="#contact" class="btn ghost">Book a free check-up</a></div>
 </div>
-<div class="soft" style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px">
-<span>Fixed price before we start</span><span>Works with your current tools</span><span>Your data stays yours</span>
-</div>
-</div>
-<div style="flex: 1 1 460px; min-width: 0; background: #1A2740; border: 1px solid #2B3B57; border-radius: 14px; padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.35)">
-<div style="display: flex; gap: 6px; padding: 2px 4px 10px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3A4A66"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #3A4A66"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #3A4A66"></span></div>
-<img src="assets/dashboard.png" alt="Sample business dashboard showing sales, costs, profit margin and overdue invoices" style="display: block; width: 100%; height: auto; border-radius: 8px">
-</div>
-</section>
-</div>
+<a class="shot" href="#try" aria-label="Go to the live demo"><img src="assets/dashboard.png" alt="Sample business dashboard with sales, costs and overdue invoices"></a>
+</div></header>
 
-<section class="wrap sec">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<div class="eyebrow">The problem</div>
-<h2 style="font-size: 38px">Most small businesses run on spreadsheets and memory.</h2>
-<p class="muted" style="font-size: 18px">That works until it does not. We replace the manual work with systems that run on their own.</p>
-</div>
-<div class="row">
-<div class="card" style="background: #F5F7FA"><div class="muted" style="font-weight: 600">Before</div><p>Six hours every Monday building the sales report in Excel.</p><div style="font-weight: 600; color: #0A7F5A">After</div><p>The report is on your screen at 8am, already updated.</p></div>
-<div class="card" style="background: #F5F7FA"><div class="muted" style="font-weight: 600">Before</div><p>Staff type every invoice by hand, and mistakes slip through.</p><div style="font-weight: 600; color: #0A7F5A">After</div><p>AI reads the invoice, fills the fields and flags duplicates.</p></div>
-<div class="card" style="background: #F5F7FA"><div class="muted" style="font-weight: 600">Before</div><p>Nobody knows which customers are late until cash runs short.</p><div style="font-weight: 600; color: #0A7F5A">After</div><p>Overdue payments show up the day they become late.</p></div>
-</div>
-</section>
+<section id="fix"><div class="wrap rv">
+<div class="head"><div class="eyebrow">What we fix</div><h2>What slows you down?</h2><p class="muted">Pick one.</p></div>
+<div class="chips" id="chips" role="group" aria-label="Problems"></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div></section>
 
-<section id="services" class="wrap sec">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<div class="eyebrow">Services</div>
-<h2 style="font-size: 38px">One team for data, AI, web and apps.</h2>
+<section><div class="wrap rv">
+<div class="head"><div class="eyebrow">Your numbers</div><h2>What is manual work costing you?</h2></div>
+<div class="calc">
+<div class="in">
+<label><span>Hours a week on reports, typing and chasing: <b id="hv">6</b></span><input type="range" id="h" min="1" max="40" value="6"></label>
+<label><span>Cost of one hour of staff time: <b id="rv">$30</b></span><input type="range" id="r" min="15" max="100" step="5" value="30"></label>
 </div>
-<div class="row">
-<div class="card">
-<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-<h3 style="font-size: 21px">Business dashboards</h3>
-<p class="muted">Sales, costs and cash on one screen, updated on its own.</p>
-<ul class="muted"><li>Connects to your tools and files</li><li>Data clean-up included</li><li>Alerts when something looks wrong</li></ul>
-<div style="font-weight: 600; margin-top: auto">From $1,500</div>
+<div class="res"><div class="pale">That adds up to</div><div class="num" id="cy">$9,360</div><div><b id="hy">312 hours</b> a year</div><div class="pale" style="font-size:13px;margin-top:8px">Simple maths on your own numbers. A system rarely removes all of it, but it removes most.</div></div>
 </div>
-<div class="card">
-<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.500 2.500M15.500 15.500 18 18M18 6l-2.500 2.500M8.500 15.500 6 18"/><circle cx="12" cy="12" r="2.500"/></svg></div>
-<h3 style="font-size: 21px">AI workflows</h3>
-<p class="muted">One manual job done by AI, with a person checking the result.</p>
-<ul class="muted"><li>Invoice and document entry</li><li>Lead follow-up and email drafts</li><li>Reports that write themselves</li></ul>
-<div style="font-weight: 600; margin-top: auto">From $2,000</div>
-</div>
-<div class="card">
-<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.500h.01"/></svg></div>
-<h3 style="font-size: 21px">Business websites</h3>
-<p class="muted">A fast, clean site that works on phones and brings in enquiries.</p>
-<ul class="muted"><li>Up to 5 pages</li><li>Booking, forms and payments</li><li>Set up to be found on Google</li></ul>
-<div style="font-weight: 600; margin-top: auto">From $1,200</div>
-</div>
-<div class="card">
-<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><path d="M17.500 14v7M14 17.500h7"/></svg></div>
-<h3 style="font-size: 21px">Custom apps</h3>
-<p class="muted">A tool built around how your business works.</p>
-<ul class="muted"><li>Order and job trackers</li><li>Client portals</li><li>Booking and scheduling</li></ul>
-<div style="font-weight: 600; margin-top: auto">From $5,000</div>
-</div>
-</div>
-</section>
+</div></section>
 
-<section id="work" style="background: #0B1220; color: #FFFFFF; margin-top: 88px">
-<div class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<div class="eyebrow" style="color: #6EE7B7">Our work</div>
-<h2 style="font-size: 38px">See it before you buy it.</h2>
-<p class="soft" style="font-size: 18px">Working demos built on sample data, so you can click around and judge the quality yourself.</p>
-</div>
-<div class="card dark" style="flex-direction: row; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div class="eyebrow" style="color: #6EE7B7">Live demo</div>
-<h3 style="font-size: 26px">Business dashboard for a supply company</h3>
-<p class="soft">Sales, costs, profit margin and overdue invoices across three locations. Filter by period and location.</p>
-<ul class="soft"><li>Flags possible duplicate payments on its own</li><li>Shows which customers to chase first</li><li>Warns when costs grow faster than sales</li></ul>
-<a href="dashboard/" class="btn" style="align-self: flex-start">Open the live demo</a>
-</div>
-<img src="assets/dashboard.png" alt="Dashboard demo screenshot" style="flex: 1 1 380px; min-width: 0; width: 100%; height: auto; border-radius: 10px; border: 1px solid #2B3B57">
-</div>
-<div class="row">
-<div class="card dark"><div class="eyebrow" style="color: #6EE7B7">Live demo</div><h3 style="font-size: 20px">AI invoice reader</h3><p class="soft">AI reads an invoice, fills in the fields and warns you if it was already paid or does not match the order.</p><a href="invoice-reader/" style="color: #6EE7B7; font-weight: 600">Open the live demo</a></div>
-<div class="card dark"><div class="eyebrow" style="color: #B8C2D3">Coming soon</div><h3 style="font-size: 20px">Job and order tracker</h3><p class="soft">A simple app your team and your customers can use to see where every job stands.</p></div>
-<div class="card dark"><div class="eyebrow" style="color: #B8C2D3">Code</div><h3 style="font-size: 20px">Open on GitHub</h3><p class="soft">Our demo code is public, so your technical people can inspect how we build.</p><a href="https://github.com/Shiripatel/turtle-data-labs" style="color: #6EE7B7; font-weight: 600">View the code</a></div>
-</div>
-</div>
-</section>
+<div class="dark" id="try"><div class="wrap rv">
+<div class="head"><div class="eyebrow" style="color:var(--mint)">Try it</div><h2>Click around. It is live.</h2><p class="pale">Sample data, real build quality.</p></div>
+<div class="tabs" role="group" aria-label="Demos"><button data-src="dashboard/" aria-pressed="true">Business dashboard</button><button data-src="invoice-reader/" aria-pressed="false">AI invoice reader</button></div>
+<div class="frame"><iframe id="demo" src="dashboard/" title="Live demo" loading="lazy"></iframe></div>
+<p style="margin-top:14px"><a id="full" href="dashboard/" style="color:var(--mint);font-weight:600">Open full screen</a> &nbsp;&middot;&nbsp; <a href="https://github.com/Shiripatel/turtle-data-labs" style="color:var(--mint);font-weight:600">View the code</a></p>
+</div></div>
 
-<section id="how" class="wrap sec">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<div class="eyebrow">How it works</div>
-<h2 style="font-size: 38px">From first call to working system in three steps.</h2>
+<section><div class="wrap rv">
+<div class="head"><div class="eyebrow">How it works</div><h2>Three steps.</h2></div>
+<div class="steps">
+<div class="step"><div class="n">1</div><div><h3 style="font-size:19px">Free check-up</h3><p class="muted">45 minutes. We find what wastes your time.</p></div></div>
+<div class="step"><div class="n">2</div><div><h3 style="font-size:19px">Fixed price</h3><p class="muted">One plan, one price, one date. In writing.</p></div></div>
+<div class="step"><div class="n">3</div><div><h3 style="font-size:19px">We build it</h3><p class="muted">You see progress weekly. Pay the rest when it works.</p></div></div>
 </div>
-<div class="row">
-<div class="card"><div class="price" style="color: #0A7F5A">01</div><h3 style="font-size: 20px">Free check-up</h3><p class="muted">A 45-minute call. We look at how your team works today and where the time goes.</p></div>
-<div class="card"><div class="price" style="color: #0A7F5A">02</div><h3 style="font-size: 20px">Clear plan and price</h3><p class="muted">A short report: what to fix, the hours it saves, a fixed price and a delivery date.</p></div>
-<div class="card"><div class="price" style="color: #0A7F5A">03</div><h3 style="font-size: 20px">We build, you approve</h3><p class="muted">We deliver in small steps. You see progress every week and pay the final part when it works.</p></div>
-</div>
-</section>
+</div></section>
 
-<section id="pricing" class="wrap sec">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<div class="eyebrow">Pricing</div>
-<h2 style="font-size: 38px">Fixed prices. No surprises.</h2>
-<p class="muted" style="font-size: 18px">Prices are starting points. Your quote is agreed in writing before work begins.</p>
-</div>
-<div style="overflow-x: auto; border: 1px solid #E1E6EE; border-radius: 14px">
-<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px">
-<thead><tr style="background: #F5F7FA; text-align: left"><th style="padding: 16px 20px">Package</th><th style="padding: 16px 20px">What you get</th><th style="padding: 16px 20px">Price</th><th style="padding: 16px 20px">Ready in</th></tr></thead>
-<tbody>
-<tr style="border-top: 1px solid #E1E6EE"><td style="padding: 16px 20px; font-weight: 600">Business check-up</td><td style="padding: 16px 20px" class="muted">Call plus a report with 3 to 5 things to fix</td><td style="padding: 16px 20px; font-weight: 600; color: #0A7F5A">Free</td><td style="padding: 16px 20px" class="muted">3 working days</td></tr>
-<tr style="border-top: 1px solid #E1E6EE"><td style="padding: 16px 20px; font-weight: 600">Business dashboard</td><td style="padding: 16px 20px" class="muted">Up to 3 views, data clean-up, team training</td><td style="padding: 16px 20px; font-weight: 600">From $1,500</td><td style="padding: 16px 20px" class="muted">2 to 3 weeks</td></tr>
-<tr style="border-top: 1px solid #E1E6EE"><td style="padding: 16px 20px; font-weight: 600">AI workflow</td><td style="padding: 16px 20px" class="muted">One manual job automated, with human checks</td><td style="padding: 16px 20px; font-weight: 600">From $2,000</td><td style="padding: 16px 20px" class="muted">2 to 4 weeks</td></tr>
-<tr style="border-top: 1px solid #E1E6EE"><td style="padding: 16px 20px; font-weight: 600">Business website</td><td style="padding: 16px 20px" class="muted">Up to 5 pages, booking, forms, payments</td><td style="padding: 16px 20px; font-weight: 600">From $1,200</td><td style="padding: 16px 20px" class="muted">1 to 2 weeks</td></tr>
-<tr style="border-top: 1px solid #E1E6EE"><td style="padding: 16px 20px; font-weight: 600">Custom app</td><td style="padding: 16px 20px" class="muted">Written scope, delivered in stages</td><td style="padding: 16px 20px; font-weight: 600">From $5,000</td><td style="padding: 16px 20px" class="muted">4 to 10 weeks</td></tr>
-</tbody>
-</table>
-</div>
-<div class="row">
-<div class="card"><div class="eyebrow">Monthly support</div><h3 style="font-size: 20px">Care</h3><div class="price">$300 / month</div><p class="muted">Fixes when something breaks and small updates, up to 3 hours.</p></div>
-<div class="card"><div class="eyebrow">Monthly support</div><h3 style="font-size: 20px">Growth</h3><div class="price">$800 / month</div><p class="muted">Everything in Care, plus changes and new reports up to 10 hours and a monthly review call.</p></div>
-<div class="card"><div class="eyebrow">Monthly support</div><h3 style="font-size: 20px">Team</h3><div class="price">From $2,000 / month</div><p class="muted">Your own data and AI team on call, with agreed hours each month.</p></div>
-</div>
-</section>
+<section id="pricing"><div class="wrap rv">
+<div class="head"><div class="eyebrow">Pricing</div><h2>Fixed prices. No surprises.</h2></div>
+<div class="tabs light" role="group" aria-label="Pricing type"><button data-p="proj" aria-pressed="true">Projects</button><button data-p="sup" aria-pressed="false">Monthly support</button></div>
+<div class="cards" id="prices"></div>
+</div></section>
 
-<section class="wrap sec">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<div class="eyebrow">Why Turtle Data Labs</div>
-<h2 style="font-size: 38px">Steady, careful, and right the first time.</h2>
-</div>
-<div class="row">
-<div class="card"><h3 style="font-size: 20px">Numbers you can trust</h3><p class="muted">Our background is audit and finance data. Every figure is checked before it reaches your screen.</p></div>
-<div class="card"><h3 style="font-size: 20px">Your data stays yours</h3><p class="muted">We sign a data agreement before we touch anything, and use only what the project needs.</p></div>
-<div class="card"><h3 style="font-size: 20px">We fix it until it works</h3><p class="muted">If the result does not match the written plan, we fix it at no extra cost.</p></div>
-</div>
-</section>
+<section><div class="wrap rv" style="max-width:820px">
+<div class="head"><div class="eyebrow">Questions</div><h2>Quick answers.</h2></div>
+<details><summary>How do payments work?</summary><p>50% to start, 50% on delivery. Bigger app projects are split into stages.</p></details>
+<details><summary>Do we need new software?</summary><p>Usually no. We work with the tools and files you already have.</p></details>
+<details><summary>What about our data?</summary><p>We sign a data agreement first and use only what the project needs.</p></details>
+<details><summary>What if it does not work?</summary><p>We fix it at no extra cost until it matches the written plan.</p></details>
+</div></section>
 
-<section id="contact" class="wrap" style="padding-top: 88px; padding-bottom: 88px">
-<div style="background: #0B1220; color: #FFFFFF; border-radius: 18px; padding: 56px 36px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<h2 style="font-size: 40px; max-width: 640px">Find out what your business can stop doing by hand.</h2>
-<p class="soft" style="font-size: 18px; max-width: 620px">Book a free 45-minute check-up. You leave with a clear list of what to fix first, whether you work with us or not.</p>
+<section id="contact"><div class="wrap rv"><div class="cta">
+<h2 style="font-size:clamp(28px,4vw,42px);max-width:640px">Find out what you can stop doing by hand.</h2>
+<p class="pale" style="font-size:18px">Free 45-minute check-up. No obligation.</p>
 <a href="#contact" class="btn">Pick a time</a>
-<p class="soft">Or write to us: <strong style="color: #FFFFFF">[YOUR EMAIL]</strong> &nbsp;|&nbsp; <strong style="color: #FFFFFF">[YOUR PHONE]</strong></p>
-</div>
-</section>
+<p class="pale">Or write to us: <strong style="color:#fff">[YOUR EMAIL]</strong> &nbsp;|&nbsp; <strong style="color:#fff">[YOUR PHONE]</strong></p>
+</div></div></section>
 
-<footer style="border-top: 1px solid #E1E6EE">
-<div class="wrap" style="padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
-<div class="muted">Turtle Data Labs &nbsp;|&nbsp; New Jersey, USA</div>
-<div class="muted">Dashboards &nbsp;|&nbsp; AI workflows &nbsp;|&nbsp; Websites &nbsp;|&nbsp; Custom apps</div>
-</div>
-</footer>
+<footer><div class="wrap"><div>Turtle Data Labs &nbsp;|&nbsp; New Jersey, USA</div><div>Dashboards &nbsp;|&nbsp; AI workflows &nbsp;|&nbsp; Websites &nbsp;|&nbsp; Custom apps</div></div></footer>
 
-</div>
+<script>
+const $=id=>document.getElementById(id);
+// rotating word
+const words=["reports","invoices","follow-ups","data entry","payment chasing"];let wi=0;
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{const s=$("swap");s.style.opacity=0;setTimeout(()=>{wi=(wi+1)%words.length;s.textContent=words[wi];s.style.opacity=1;},300);},2200);
+// problem picker
+const P=[
+ ["Late payments","You learn who owes you when cash runs short.","See who is late, every morning.","Business dashboard","From $1,500","dashboard/"],
+ ["Manual reports","Hours in Excel every single week.","Your numbers are ready at 8am.","Business dashboard","From $1,500","dashboard/"],
+ ["Typing invoices","Staff type every invoice by hand.","AI reads it. A person approves it.","AI workflow","From $2,000","invoice-reader/"],
+ ["Paying twice","Duplicate bills slip through.","Flagged before the money leaves.","AI workflow","From $2,000","invoice-reader/"],
+ ["Missed leads","Enquiries get answered late, or never.","Every lead logged, with a reply drafted in minutes.","AI workflow + website","From $1,200",""],
+ ["Tracking jobs","Jobs live on paper and in group chats.","One tracker for your team and your customers.","Custom app","From $5,000",""]
+];
+let pi=0;
+function drawP(){
+ $("chips").innerHTML=P.map((p,i)=>'<button class="chip" aria-pressed="'+(i===pi)+'" data-i="'+i+'">'+p[0]+'</button>').join("");
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{pi=+b.dataset.i;drawP();});
+ const p=P[pi];
+ $("panel").innerHTML='<div class="box before"><div class="lab">Today</div><div class="big">'+p[1]+'</div></div>'+
+  '<div class="box after"><div class="lab">With us</div><div class="big">'+p[2]+'</div></div>'+
+  '<div class="box fix"><div class="lab">The fix</div><div class="big">'+p[3]+'</div><div class="pale">'+p[4]+'</div>'+(p[5]?'<a href="#try" data-demo="'+p[5]+'">See it working</a>':'<a href="#contact">Ask us about it</a>')+'</div>';
+ const d=document.querySelector("[data-demo]");if(d)d.onclick=()=>setDemo(d.dataset.demo);
+}
+drawP();
+// calculator
+function calc(){const h=+$("h").value,r=+$("r").value;$("hv").textContent=h;$("rv").textContent="$"+r;$("hy").textContent=(h*52).toLocaleString("en-US")+" hours";$("cy").textContent="$"+(h*52*r).toLocaleString("en-US");}
+$("h").oninput=calc;$("r").oninput=calc;calc();
+// demo tabs
+function setDemo(src){$("demo").src=src;$("full").href=src;document.querySelectorAll("[data-src]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));}
+document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>setDemo(b.dataset.src));
+// pricing
+const PR={proj:[["Check-up","Free","3 days",1],["Dashboard","$1,500+","2 to 3 weeks"],["AI workflow","$2,000+","2 to 4 weeks"],["Website","$1,200+","1 to 2 weeks"],["Custom app","$5,000+","4 to 10 weeks"]],
+ sup:[["Care","$300/mo","Fixes and small updates"],["Growth","$800/mo","Changes, new reports, monthly call"],["Team","$2,000+/mo","Your own data and AI team on call"]]};
+function drawPr(k){$("prices").innerHTML=PR[k].map(x=>'<div class="pc'+(x[3]?' hl':'')+'"><div style="font-weight:600">'+x[0]+'</div><div class="p">'+x[1]+'</div><div class="muted">'+x[2]+'</div></div>').join("");
+ document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));}
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>drawPr(b.dataset.p));drawPr("proj");
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
