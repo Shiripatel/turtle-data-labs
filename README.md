@@ -26,7 +26,9 @@ Shows how AI reads an invoice, fills in the fields and checks it against purchas
 
 ## How it is built
 
-Each page is a single HTML file with no build step and no outside libraries. Open any `index.html` in a browser to run it.
+- `index.html` is the website: one plain HTML file with no build step.
+- The two demos are built with [Astryx](https://astryx.atmeta.com), Meta's React design system. Their source is in `demos-src/` (one `page.tsx` per demo, plus a shared theme in `demos-src/shared/turtleTheme.ts`).
+- `npm install` then `npm run build:demos` renders each demo to one self-contained HTML file in `dashboard/` and `invoice-reader/`. Edit the source and rebuild; never edit those HTML files by hand.
 
 ## Credits
 

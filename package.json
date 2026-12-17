@@ -4,15 +4,19 @@
   "private": true,
   "description": "Turtle Data Labs website and live demos",
   "scripts": {
-    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "build:demos": "astryx experimental export demos-src/dashboard/page.tsx --out dashboard/index.html --title 'Sample business dashboard' && astryx experimental export demos-src/invoice-reader/page.tsx --out invoice-reader/index.html --title 'AI invoice reader demo'"
   },
   "devDependencies": {
     "@astryxdesign/cli": "^0.7.27"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.27",
+    "@astryxdesign/theme-neutral": "^0.7.27",
+    "@heroicons/react": "^2.2.0",
     "@stylexjs/stylex": "^0.19.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
   }
 }

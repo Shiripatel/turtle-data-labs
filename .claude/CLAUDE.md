@@ -2,7 +2,11 @@
 
 Project-specific guidance for AI coding agents.
 
-This repo is served as-is by GitHub Pages, with no build step. The current pages (`index.html`, `dashboard/`, `invoice-reader/`) are plain single-file HTML. Do not rewrite them to the Astryx rules below unless asked. The Astryx rules apply to new React pages built with Astryx.
+This repo is served as-is by GitHub Pages, with no build step on the server.
+
+- `index.html` (the website) is plain single-file HTML. Do not rewrite it to the Astryx rules below unless asked.
+- The demos are Astryx pages: source in `demos-src/<demo>/page.tsx`, theme in `demos-src/shared/turtleTheme.ts`. Run `npm run build:demos` to render them into `dashboard/index.html` and `invoice-reader/index.html`, and commit both the source and the rendered files. Never edit the rendered HTML by hand.
+- The Astryx rules below apply to the demos and to any new React page.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.27 · 90+ components
