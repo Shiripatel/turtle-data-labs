@@ -33,3 +33,5 @@ Shows how AI reads an invoice, fills in the fields and checks it against purchas
 ## Credits
 
 The `.claude/skills/unslop` design skill is [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is copied unchanged from upstream commit 896748a.
+
+The `.claude/skills/hallmark` design skill is [Hallmark](https://github.com/nutlope/hallmark) by the Hallmark contributors, used under the MIT License (see `.claude/skills/hallmark/LICENSE`). It is copied unchanged from upstream commit 04977e1.
