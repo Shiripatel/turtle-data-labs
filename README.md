@@ -1,12 +1,12 @@
 # Turtle Data Labs
 
-AI agents and data for finance and operations teams. We build agents that investigate your numbers, explain what changed and act with your approval, on a data foundation you can trust.
+Custom AI agents for any business problem. Bring the problem; we build, connect and run the agent, on a data foundation you can trust, with a person approving anything that sends, pays or changes a record.
 
 **Website:** https://shiripatel.github.io/turtle-data-labs/
 
 ## What we offer
 
-- **AI agents and workflows:** a finance assistant, an accounts payable agent and an audit and controls agent, plus agents built to order
+- **AI agents for every team:** finance, sales, support, operations, HR, and data, risk and documents (18 agents in the catalogue on the website, and more built to order)
 - **Ask-your-data assistants:** plain-English questions answered from your own systems and documents
 - **Data foundation:** clean, connected data on Microsoft Fabric or Databricks
 - **Process automation, dashboards and reporting, AI governance and data quality**
@@ -16,7 +16,7 @@ This repository holds the website and its live demos. All demo data is made up.
 
 ## Live pages
 
-- Website, with an interactive finance assistant in the hero: https://shiripatel.github.io/turtle-data-labs/
+- Website, with an interactive agent demo for finance, sales, support and operations in the hero: https://shiripatel.github.io/turtle-data-labs/
 - Business dashboard demo: https://shiripatel.github.io/turtle-data-labs/dashboard/
 - Accounts payable agent demo: https://shiripatel.github.io/turtle-data-labs/invoice-reader/
 
@@ -36,7 +36,7 @@ Shows how AI reads an invoice, fills in the fields and checks it against purchas
 
 ## How it is built
 
-- `index.html` is the website: one plain HTML file with no build step. The finance assistant in its hero is a scripted demo that uses the same sample data as the dashboard.
+- `index.html` is the website: one plain HTML file with no build step. The agent demo in its hero is scripted and uses the same sample company as the dashboard. The Agents menu in the top bar is built from the catalogue section, so edit the catalogue once.
 - The two demos are built with [Astryx](https://astryx.atmeta.com), Meta's React design system. Their source is in `demos-src/` (one `page.tsx` per demo, plus a shared theme in `demos-src/shared/turtleTheme.ts`).
 - `npm install` then `npm run build:demos` renders each demo to one self-contained HTML file in `dashboard/` and `invoice-reader/`. Edit the source and rebuild; never edit those HTML files by hand.
 

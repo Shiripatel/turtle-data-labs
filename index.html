@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turtle Data Labs | AI agents and data for finance and operations teams</title>
-<meta name="description" content="Turtle Data Labs builds AI agents that investigate your numbers, explain what changed and act with your approval, on a data foundation you can trust.">
+<title>Turtle Data Labs | Custom AI agents for any business problem</title>
+<meta name="description" content="Turtle Data Labs builds, connects and runs custom AI agents for finance, sales, support, operations and HR teams, on a data foundation you can trust.">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap">
 <style>
 /* Hallmark · checked: 2026-12-17 · genre: modern-minimal (inferred)
- * floor: 0 FAIL · rebuilt in the project's own system, content restructured at the owner's request
+ * floor: 0 FAIL · restructured in the project's own system at the owner's request
  * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 3 · inline icons, no tiles, each team row led by a label column · the agent catalogue is an index of eighteen agents, read across by team like a price list */
 :root{
   --page:#f7f4ee; --card:#fdfbf7; --raised:#efe9df;
   --ink:#1f1b16; --ink2:#5e554a; --ink3:#7b7266;
@@ -21,6 +22,7 @@
   --pencil:#b8322a;
   --on-accent:#fdfbf7;
   --shadow-sm:0 1px 2px rgba(31,27,22,.06);
+  --shadow-pop:0 16px 40px rgba(31,27,22,.12);
   --sans:'Instrument Sans',system-ui,sans-serif;
   --serif:'Instrument Serif',Georgia,serif;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -32,32 +34,53 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 p{margin:0}
 a{color:var(--accent-ink)}
 ul{margin:0;padding:0;list-style:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .meta{font-size:13px;line-height:20px;color:var(--ink2)}
-.muted{color:var(--ink2)}
+.ico{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:0 0 20px}
+.ic{flex:0 0 18px;width:18px;height:18px;display:block}
+.k-accent{stroke:var(--accent)}.k-ink3{stroke:var(--ink3)}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;height:48px;padding:0 20px;border-radius:10px;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),transform 120ms var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),transform 120ms var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--accent);color:var(--on-accent)}
 .btn-primary:hover{background:var(--accent-ink);color:var(--on-accent)}
 .btn-secondary{background:transparent;color:var(--ink);border-color:var(--line2)}
 .btn-secondary:hover{background:var(--raised)}
-.btn:disabled,.btn[aria-disabled="true"],.chip:disabled,.seg button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:disabled,.btn[aria-disabled="true"],.seg button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .btn-sm{height:36px;padding:0 16px;border-radius:8px;font-size:15px}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:var(--page);border-bottom:1px solid var(--line)}
+/* nav and agents menu */
+.nav{position:sticky;top:0;z-index:30;background:var(--page);border-bottom:1px solid var(--line)}
 .nav .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
 .links{display:flex;align-items:center;gap:28px}
-.links a:not(.btn){color:var(--ink2);text-decoration:none;font-size:15px;transition:color 150ms var(--ease)}
-.links a:not(.btn):hover{color:var(--ink)}
+.links>a:not(.btn),.menu-btn{color:var(--ink2);text-decoration:none;font:inherit;font-size:15px;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:color 150ms var(--ease)}
+.links>a:not(.btn):hover,.menu-btn:hover,.menu-btn[aria-expanded="true"]{color:var(--ink)}
+.menu-btn .ico{width:16px;height:16px;flex-basis:16px;stroke:currentColor;transition:transform 200ms var(--ease)}
+.menu-btn[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.mega{position:absolute;left:0;right:0;top:64px;padding:0 32px}
+.mega[hidden]{display:none}
+.mega-in{max-width:1160px;margin:0 auto;background:var(--card);border-radius:16px;box-shadow:var(--shadow-pop);display:grid;grid-template-columns:minmax(0,1fr) 280px;overflow:hidden}
+.mega-cats{padding:24px 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.mega-cats .items{gap:0}
+.mega-cats .item{padding:8px 0}
+.mega-cats .cat-name{margin-bottom:4px}
+.mega-feat{background:var(--raised);padding:24px;display:flex;flex-direction:column;gap:12px}
+.mega-feat img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.mega-feat b{font-weight:500}
 
-/* icons */
-.ic{flex:0 0 18px;width:18px;height:18px;display:block}
-.k-accent{stroke:var(--accent)}.k-pencil{stroke:var(--pencil)}.k-ink3{stroke:var(--ink3)}
+/* catalogue items (shared by the menu and the catalogue section) */
+.cat-name{font-size:14px;line-height:20px;font-weight:400;color:var(--ink2);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.items{display:flex;flex-direction:column;gap:4px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;color:var(--ink);text-decoration:none}
+.item .ico{margin-top:1px;stroke:var(--ink2)}
+a.item:hover b{text-decoration:underline}
+.txt{display:flex;flex-direction:column;min-width:0}
+.txt b{font-weight:500;font-size:16px;line-height:22px}
+.txt span{font-size:14px;line-height:20px;color:var(--ink2)}
+.txt .live{color:var(--accent-ink)}
 
 /* hero */
 .hero .wrap{min-height:min(calc(100svh - 64px),800px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:56px;padding-top:48px;padding-bottom:64px}
@@ -66,15 +89,11 @@ ul{margin:0;padding:0;list-style:none}
 .hero .sub{font-size:19px;line-height:30px;color:var(--ink2);max-width:30rem;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
 
-/* agent panel */
+/* agent demo */
 .agent{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-width:0}
-.agent-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
-.agent-top b{font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 0}
-.chip{font:inherit;font-size:14px;height:36px;padding:0 16px;white-space:nowrap;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease)}
-.chip:hover{background:var(--raised)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.convo{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;min-height:420px}
+.agent-top{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.agent-name{display:flex;align-items:center;gap:8px;font-weight:500;padding:0 4px}
+.convo{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;min-height:400px}
 .q{align-self:flex-end;max-width:85%;background:var(--raised);border-radius:12px;padding:8px 16px;font-size:15px}
 .steps-run{display:flex;flex-direction:column;gap:4px}
 .steps-run li{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2)}
@@ -91,102 +110,54 @@ ul{margin:0;padding:0;list-style:none}
 .note{font-size:13px;color:var(--ink2)}
 .done{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--accent-ink)}
 
-/* sections */
-section{padding-top:112px}
-.head{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;max-width:42rem}
-.head h2{font-family:var(--serif);font-size:48px;line-height:1.06;letter-spacing:-.02em}
-.head p{color:var(--ink2);font-size:17px;line-height:26px}
-
-/* agents list */
-.agents{border-top:1px solid var(--line2)}
-.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 10rem;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
-.ag h3{font-size:22px;line-height:28px;font-weight:500}
-.ag p{color:var(--ink2)}
-.ag a,.ag .soon{justify-self:end}
-.ag a{font-weight:500;text-decoration:none;white-space:nowrap}
-.ag a:hover{text-decoration:underline}
-.ag .soon{color:var(--ink3);white-space:nowrap;font-size:15px}
-.more{margin-top:16px;color:var(--ink2)}
-
 /* segmented */
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--raised);border-radius:12px;margin-bottom:16px}
-.seg button{font:inherit;font-size:15px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink2);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--raised);border-radius:12px}
+.seg button{font:inherit;font-size:14px;height:36px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:500;border-color:var(--line);box-shadow:var(--shadow-sm)}
 
-/* problem picker */
-.fix{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.fix-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.fix-col{padding:32px;display:flex;flex-direction:column;gap:12px}
-.fix-col + .fix-col{border-left:1px solid var(--line)}
-.fix-col .k{font-size:14px;color:var(--ink2)}
-.fix-col .s{font-size:24px;line-height:32px;font-weight:500;display:flex;gap:12px;align-items:flex-start}
-.fix-col.today .s{color:var(--ink2);font-weight:400}
-.fix-col .s .ic{margin-top:8px}
-.fix-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:16px 32px;border-top:1px solid var(--line);background:var(--page)}
-.fix-foot b{font-weight:500}
-.fix-foot a{margin-left:auto;font-weight:500;text-decoration:none}
-.fix-foot a:hover{text-decoration:underline}
+/* sections */
+section{padding-top:112px}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:44rem}
+.head h2{font-family:var(--serif);font-size:48px;line-height:1.06;letter-spacing:-.02em}
+.head p{color:var(--ink2);font-size:17px;line-height:26px}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--line2)}
-.svc li{padding:20px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.svc h3{font-size:19px;line-height:26px;font-weight:500}
-.svc p{color:var(--ink2)}
+/* numbered reasons */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line2)}
+.why li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:32px 32px 32px 0;border-bottom:1px solid var(--line)}
+.why li:nth-child(even){padding-left:32px;padding-right:0;border-left:1px solid var(--line)}
+.why .num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink3)}
+.why h3{font-size:20px;line-height:28px;font-weight:500;margin-bottom:4px}
+.why p{color:var(--ink2)}
 
-/* architecture */
-.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.layer{padding:24px 20px;display:flex;flex-direction:column;gap:8px}
-.layer + .layer{border-left:1px solid var(--line)}
-.layer .n{font-size:13px;color:var(--ink3)}
-.layer h3{font-size:18px;line-height:24px;font-weight:500}
-.layer p{font-size:14px;line-height:21px;color:var(--ink2)}
-.layer.core{background:var(--accent-wash)}
-.gov{margin-top:8px;border:1px dashed var(--line2);border-radius:12px;padding:12px 20px;font-size:15px;color:var(--ink2)}
+/* catalogue */
+.cats{border-top:1px solid var(--line2)}
+.cats .cat{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:20px 0;border-bottom:1px solid var(--line)}
+.cats .cat-name{border-bottom:0;margin:0;padding-top:12px;font-size:16px;color:var(--ink)}
+.cats .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
 
-/* calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.calc .in{display:flex;flex-direction:column;justify-content:center;gap:32px;padding:8px 0}
-.calc label{display:flex;flex-direction:column;gap:12px}
-.calc label .top{display:flex;justify-content:space-between;gap:16px}
-.calc label b{font-weight:500}
-input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
-.res{background:var(--raised);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:8px}
-.res .big{font-size:64px;line-height:1;font-weight:500;letter-spacing:-.02em;color:var(--accent);margin:8px 0}
+/* featured demos */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:border-color 150ms var(--ease)}
+.demo:hover{border-color:var(--line2)}
+.demo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.demo .body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:4px}
+.demo h3{font-size:20px;line-height:28px;font-weight:500}
+.demo p{color:var(--ink2)}
+.demo .go{margin-top:8px;color:var(--accent-ink);font-weight:500}
 
-/* demos */
-.frame{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.frame iframe{display:block;width:100%;height:720px;border:0}
-.under{display:flex;flex-wrap:wrap;gap:24px;margin-top:16px;font-size:15px}
-.under a{font-weight:500;text-decoration:none}
-.under a:hover{text-decoration:underline}
-
-/* how we work */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2)}
-.step{padding:24px 24px 0 0;display:flex;flex-direction:column;gap:8px}
-.step + .step{padding-left:24px;border-left:1px solid var(--line)}
-.step .n{font-size:14px;color:var(--ink3)}
-.step h3{font-size:20px;line-height:28px;font-weight:500}
-.step p{color:var(--ink2)}
-
-/* pricing rows */
-.prices{border-top:1px solid var(--line2)}
-.pr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:center;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line)}
-
-.pr .name{font-weight:500;display:flex;align-items:center;gap:8px}
-.pr .what{color:var(--ink2)}
-.pr .price{font-weight:500}
-.pr .tag{font-size:13px;font-weight:400;color:var(--accent-ink);margin-left:8px}
-.pr .time{color:var(--ink2);text-align:right}
-.fine{margin-top:12px;font-size:14px;color:var(--ink2)}
-
-/* tools */
-.tools{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:18px}
-.tools li{padding:8px 0}
+/* ways to work */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2)}
+.ways li{padding:24px 24px 0 0;display:flex;flex-direction:column;gap:8px}
+.ways li + li{padding-left:24px;border-left:1px solid var(--line)}
+.ways h3{font-size:20px;line-height:28px;font-weight:500}
+.ways p{color:var(--ink2)}
+.ways .price{margin-top:auto;padding-top:16px;font-weight:500;font-size:18px}
+.fine{margin-top:24px;font-size:14px;color:var(--ink2)}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
-.about ul{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.about ul{border-top:1px solid var(--line2)}
 .about li{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
 .about li .ic{margin-top:4px}
 
@@ -207,7 +178,7 @@ footer{margin-top:96px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:32px;font-size:14px;color:var(--ink2)}
 footer .services{display:flex;flex-wrap:wrap;gap:4px 24px}
 
-/* motion: one entrance on load, plus the agent's step ticks */
+/* motion */
 .js .enter{opacity:0;transform:translateY(8px);animation:rise 450ms var(--ease) forwards}
 .js .enter:nth-child(2){animation-delay:50ms}.js .enter:nth-child(3){animation-delay:100ms}
 .js .agent.enter{animation-delay:150ms}
@@ -217,39 +188,57 @@ footer .services{display:flex;flex-wrap:wrap;gap:4px 24px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .enter,.fade{animation:none;opacity:1;transform:none}*{transition:none!important}}
 
 /* small screens */
-@media (max-width:900px){
+@media (max-width:960px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:40px}
-  .layers{grid-template-columns:minmax(0,1fr)}
-  .layer + .layer{border-left:0;border-top:1px solid var(--line)}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .step:nth-child(3){padding-left:0;border-left:0}
+  .cats .cat{grid-template-columns:minmax(0,1fr);gap:0}
+  .cats .cat-name{padding-top:0}
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ways li:nth-child(3){padding-left:0;border-left:0}
+  .ways li:nth-child(n+3){padding-top:32px}
+  .mega{display:none!important}
 }
 @media (max-width:720px){
   .wrap{padding:0 20px}
-  .links a:not(.btn){display:none}
+  .links>a:not(.btn),.menu-btn{display:none}
   .nav .btn-sm{padding:0 12px;font-size:14px}
   .hero h1{font-size:44px}
   .head h2,.close h2{font-size:36px}
   section{padding-top:80px}
   .actions .btn{flex:1 1 auto;justify-content:center}
   .convo{min-height:0}
-  .ag{grid-template-columns:minmax(0,1fr);gap:8px}
-  .fix-cols,.calc,.svc,.about,.steps{grid-template-columns:minmax(0,1fr)}
-  .fix-col + .fix-col{border-left:0;border-top:1px solid var(--line)}
-  .fix-col{padding:24px}.fix-foot{padding:16px 24px}
-  .step,.step + .step{padding:20px 0;border-left:0}
-  .step + .step{border-top:1px solid var(--line)}
-  .pr{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0}
-  .pr .what{grid-column:1 / -1;order:3}
-  .pr .time{display:none}
-  .res .big{font-size:48px}
+  .why,.feat,.ways,.about,.cats .items{grid-template-columns:minmax(0,1fr)}
+  .why li,.why li:nth-child(even){padding:24px 0;border-left:0;grid-template-columns:48px minmax(0,1fr)}
+  .why .num{font-size:36px}
+  .ways li,.ways li + li{padding:20px 0;border-left:0}
+  .ways li + li{border-top:1px solid var(--line)}
   .close{padding:40px 24px}
-  .frame iframe{height:600px}
 }
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M3 20h18"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m18 3 3 3-8 8h-3v-3z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14v-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 12.5v-2M12 12.5V8M15.5 12.5v-3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 8h8v13M3 21h18M7.5 8v.01M7.5 12v.01M7.5 16v.01M16 12v.01M16 16v.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.5 7.5 8 9 4.5-1.5 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.5 16.5 2 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
 
 <nav class="nav" aria-label="Main"><div class="wrap">
   <a class="brand" href="#top">
@@ -257,148 +246,131 @@ footer .services{display:flex;flex-wrap:wrap;gap:4px 24px}
     Turtle Data Labs
   </a>
   <div class="links">
-    <a href="#agents">Agents</a>
-    <a href="#services">Services</a>
-    <a href="#pricing">Pricing</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mega">Agents<svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <a href="#demos">Demos</a>
+    <a href="#work">Work with us</a>
     <a href="#about">About</a>
-    <a href="#contact" class="btn btn-primary btn-sm">Free AI check-up</a>
+    <a href="#contact" class="btn btn-primary btn-sm">Book a call</a>
   </div>
-</div></nav>
+</div>
+<div class="mega" id="mega" hidden>
+  <div class="mega-in">
+    <div class="mega-cats" id="megaCats"></div>
+    <div class="mega-feat">
+      <span class="meta">Featured</span>
+      <img src="assets/invoice-reader.png" alt="Accounts payable agent demo checking an invoice" width="640" height="430">
+      <b>Accounts payable agent</b>
+      <span class="meta">Watch it catch a duplicate payment on sample invoices</span>
+      <a href="invoice-reader/">Open the demo</a>
+    </div>
+  </div>
+</div>
+</nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="hero-text">
-    <h1 class="enter">AI agents that find where money leaks</h1>
-    <p class="sub enter">They investigate your numbers, explain what changed and act with your approval.</p>
+    <h1 class="enter">Custom AI agents for any business problem</h1>
+    <p class="sub enter">Bring the problem. We build, connect and run the agent for you.</p>
     <div class="actions enter">
-      <a href="#contact" class="btn btn-primary">Book a free AI check-up</a>
-      <a href="#agents" class="btn btn-secondary">See the agents</a>
+      <a href="#contact" class="btn btn-primary">Book a free call</a>
+      <a href="#agents" class="btn btn-secondary">Browse the agents</a>
     </div>
   </div>
 
-  <div class="agent enter" aria-label="Interactive demo of a finance assistant">
-    <div class="agent-top"><b>Finance assistant</b><span class="meta">Scripted demo on a sample company</span></div>
-    <div class="chips" role="group" aria-label="Questions to ask">
-      <button class="chip" data-q="margin" aria-pressed="true">Why did our margin drop?</button>
-      <button class="chip" data-q="twice" aria-pressed="false">Did we pay anyone twice?</button>
-      <button class="chip" data-q="chase" aria-pressed="false">Who should we chase first?</button>
+  <div class="agent enter" aria-label="Interactive agent demo">
+    <div class="agent-top">
+      <div class="seg" role="group" aria-label="Choose a team">
+        <button data-k="finance" aria-pressed="true">Finance</button>
+        <button data-k="sales" aria-pressed="false">Sales</button>
+        <button data-k="support" aria-pressed="false">Support</button>
+        <button data-k="ops" aria-pressed="false">Operations</button>
+      </div>
+      <span class="meta">Scripted, sample data</span>
     </div>
     <div class="convo" id="convo" aria-live="polite">
+      <div class="agent-name"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Finance assistant</div>
       <div class="q">Why did our margin drop?</div>
       <div class="a">
         <p class="lead">Margin fell from 28.3% to 27.7% over the last six months. Almost all of the drop is in Edison.</p>
         <table><thead><tr><th>Location</th><th class="n">Before</th><th class="n">Now</th></tr></thead>
         <tbody><tr><td>Newark</td><td class="n">28.4%</td><td class="n">29.9%</td></tr><tr class="hot"><td>Edison</td><td class="n">28.9%</td><td class="n">23.1%</td></tr><tr><td>Trenton</td><td class="n">27.3%</td><td class="n">29.3%</td></tr></tbody></table>
-        <p>In Edison, costs rose 23.9% while sales rose 14.5%.</p>
       </div>
     </div>
   </div>
 </div></header>
 
+<section><div class="wrap">
+  <div class="head"><h2>Why teams work with us</h2></div>
+  <ul class="why">
+    <li><span class="num">01</span><div><h3>Any team, any process</h3><p>If your team repeats it, an agent can help, in finance, sales, support, operations or HR.</p></div></li>
+    <li><span class="num">02</span><div><h3>Built on your data</h3><p>We connect your systems and clean the data first, so the answers are right.</p></div></li>
+    <li><span class="num">03</span><div><h3>People stay in control</h3><p>Agents draft and recommend. A person approves anything that sends, pays or changes a record.</p></div></li>
+    <li><span class="num">04</span><div><h3>From pilot to running</h3><p>One workflow live in four to six weeks, then we run and improve it every month.</p></div></li>
+  </ul>
+</div></section>
+
 <section id="agents"><div class="wrap">
-  <div class="head"><h2>Agents we build</h2><p>Each one works on your own data and asks before it acts</p></div>
-  <ul class="agents">
-    <li class="ag"><h3>Finance assistant</h3><p>Answers questions about your numbers, explains what changed and drafts the follow-up</p><a href="#top">Try it above</a></li>
-    <li class="ag"><h3>Accounts payable agent</h3><p>Reads invoices, matches them to orders and stops duplicate payments</p><a href="#try" data-demo="invoice-reader/">Try the demo</a></li>
-    <li class="ag"><h3>Audit and controls agent</h3><p>Tests controls and drafts the audit file, with evidence behind every claim</p><span class="soon">Demo on request</span></li>
+  <div class="head"><h2>Agent catalogue</h2><p>Agents we build, grouped by team. Each one is shaped to your process and your systems.</p></div>
+  <div class="cats" id="cats">
+    <div class="cat"><h3 class="cat-name">Finance and accounting</h3><ul class="items">
+      <li><a class="item" href="#top" data-k="finance"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span class="txt"><b>Finance assistant</b><span>Explains what changed in your numbers</span><span class="live">Try it above</span></span></a></li>
+      <li><a class="item" href="invoice-reader/"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg><span class="txt"><b>Accounts payable agent</b><span>Matches invoices and stops duplicate payments</span><span class="live">Live demo</span></span></a></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="txt"><b>Month-end close agent</b><span>Reconciles accounts and flags what needs a look</span></span></div></li>
+    </ul></div>
+    <div class="cat"><h3 class="cat-name">Sales and marketing</h3><ul class="items">
+      <li><a class="item" href="#top" data-k="sales"><svg class="ico" aria-hidden="true"><use href="#i-funnel"/></svg><span class="txt"><b>Pipeline agent</b><span>Spots deals going quiet and drafts the follow-up</span><span class="live">Try it above</span></span></a></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="txt"><b>Lead response agent</b><span>Answers new enquiries within minutes</span></span></div></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg><span class="txt"><b>Proposal writer</b><span>Drafts quotes and proposals from your templates</span></span></div></li>
+    </ul></div>
+    <div class="cat"><h3 class="cat-name">Customer support</h3><ul class="items">
+      <li><a class="item" href="#top" data-k="support"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg><span class="txt"><b>Support triage agent</b><span>Sorts tickets and spots rising complaints</span><span class="live">Try it above</span></span></a></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="txt"><b>Answer assistant</b><span>Answers customer questions from your help docs</span></span></div></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span class="txt"><b>Feedback analyst</b><span>Turns reviews and surveys into clear themes</span></span></div></li>
+    </ul></div>
+    <div class="cat"><h3 class="cat-name">Operations and supply chain</h3><ul class="items">
+      <li><a class="item" href="#top" data-k="ops"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span class="txt"><b>Inventory agent</b><span>Warns before stock runs out and drafts orders</span><span class="live">Try it above</span></span></a></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span class="txt"><b>Order tracking agent</b><span>Follows every order and flags delays early</span></span></div></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg><span class="txt"><b>Vendor agent</b><span>Checks prices and terms against your contracts</span></span></div></li>
+    </ul></div>
+    <div class="cat"><h3 class="cat-name">People and HR</h3><ul class="items">
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span class="txt"><b>HR policy assistant</b><span>Answers staff questions from your handbook</span></span></div></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-userplus"/></svg><span class="txt"><b>Onboarding agent</b><span>Runs the checklist for every new hire</span></span></div></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="txt"><b>Scheduling agent</b><span>Books interviews and meetings across calendars</span></span></div></li>
+    </ul></div>
+    <div class="cat"><h3 class="cat-name">Data, risk and documents</h3><ul class="items">
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="txt"><b>Data quality agent</b><span>Finds bad records and explains the cause</span></span></div></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-clipboard"/></svg><span class="txt"><b>Audit and controls agent</b><span>Tests controls and drafts the audit file</span></span></div></li>
+      <li><div class="item"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="txt"><b>Document agent</b><span>Pulls terms from contracts and compares versions</span></span></div></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="demos"><div class="wrap">
+  <div class="head"><h2>See agents at work</h2><p>Live demos on sample data for a made-up supply company</p></div>
+  <div class="feat">
+    <a class="demo" href="invoice-reader/"><img src="assets/invoice-reader.png" alt="Accounts payable agent demo" width="1280" height="860" loading="lazy"><div class="body"><h3>Accounts payable agent</h3><p>Reads three invoices, catches a duplicate payment and an over-billed order</p><span class="go">Open the demo</span></div></a>
+    <a class="demo" href="dashboard/"><img src="assets/dashboard.png" alt="Business dashboard demo" width="1280" height="900" loading="lazy"><div class="body"><h3>Data foundation and dashboard</h3><p>The numbers every agent works from, with filters and automatic alerts</p><span class="go">Open the demo</span></div></a>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Ways to work with us</h2><p>Start small, prove it works, then grow</p></div>
+  <ul class="ways">
+    <li><h3>Free call</h3><p>45 minutes to find the one workflow worth starting with</p><span class="price">Free</span></li>
+    <li><h3>Pilot</h3><p>One agent on one workflow, with your data, in four to six weeks</p><span class="price">From $6,000</span></li>
+    <li><h3>Roll out</h3><p>More agents and teams on the same foundation</p><span class="price">Quoted after the pilot</span></li>
+    <li><h3>Managed</h3><p>We watch quality, cost and access, and keep improving</p><span class="price">From $750 a month</span></li>
   </ul>
-  <p class="more">Sales, inventory, support and document agents are built to order on the same foundation.</p>
-</div></section>
-
-<section id="fix"><div class="wrap">
-  <div class="head"><h2>A dashboard shows the problem. An agent works on it.</h2></div>
-  <div class="seg" id="chips" role="group" aria-label="Problems"></div>
-  <div class="fix" aria-live="polite">
-    <div class="fix-cols">
-      <div class="fix-col today"><div class="k">With a dashboard</div><div class="s" id="p-today"></div></div>
-      <div class="fix-col"><div class="k">With an agent</div><div class="s"><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="p-with"></span></div></div>
-    </div>
-    <div class="fix-foot"><span>Built with: <b id="p-fix"></b></span><a id="p-link" href="#contact"></a></div>
-  </div>
-</div></section>
-
-<section id="services"><div class="wrap">
-  <div class="head"><h2>Services</h2><p>AI on top, a data foundation underneath, and both kept running</p></div>
-  <ul class="svc">
-    <li><h3>AI agents and workflows</h3><p>Agents that investigate, recommend and act once a person approves</p></li>
-    <li><h3>Ask-your-data assistants</h3><p>Plain-English questions answered from your own systems and documents</p></li>
-    <li><h3>Data foundation</h3><p>Clean, connected data on Microsoft Fabric or Databricks that agents can trust</p></li>
-    <li><h3>Process automation</h3><p>Hand-offs, approvals and data entry that run on their own</p></li>
-    <li><h3>Dashboards and reporting</h3><p>The numbers your team checks every day, on one screen</p></li>
-    <li><h3>AI governance and data quality</h3><p>Access controls, answer checks and monitoring from day one</p></li>
-  </ul>
-</div></section>
-
-<section><div class="wrap">
-  <div class="head"><h2>How it fits together</h2><p>Each layer is built to be checked, so you can trust what the agent tells you</p></div>
-  <div class="layers">
-    <div class="layer"><div class="n">1</div><h3>Your systems</h3><p>Accounting, ERP, CRM, spreadsheets and documents</p></div>
-    <div class="layer"><div class="n">2</div><h3>Data foundation</h3><p>Cleaned and joined in Microsoft Fabric or Databricks</p></div>
-    <div class="layer core"><div class="n">3</div><h3>AI</h3><p>Language models plus search over your own documents</p></div>
-    <div class="layer core"><div class="n">4</div><h3>Agents</h3><p>Tools, approval steps and automation</p></div>
-    <div class="layer"><div class="n">5</div><h3>Where you use it</h3><p>Chat, Teams, email and dashboards</p></div>
-  </div>
-  <p class="gov">Security, access control and monitoring run across every layer.</p>
-</div></section>
-
-<section id="try"><div class="wrap">
-  <div class="head"><h2>Try the demos</h2><p>Both run on sample data for a made-up supply company</p></div>
-  <div class="seg" role="group" aria-label="Demos">
-    <button data-src="dashboard/" aria-pressed="true">Business dashboard</button>
-    <button data-src="invoice-reader/" aria-pressed="false">Accounts payable agent</button>
-  </div>
-  <div class="frame"><iframe id="demo" src="dashboard/" title="Live demo" loading="lazy"></iframe></div>
-  <div class="under"><a id="full" href="dashboard/">Open full screen</a><a href="https://github.com/Shiripatel/turtle-data-labs">View the code</a></div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="head"><h2>What manual work costs you</h2><p>Move the sliders to match your team</p></div>
-  <div class="calc">
-    <div class="in">
-      <label><span class="top"><span>Hours a week on reports, checks and chasing</span><b id="hv">10</b></span><input type="range" id="h" min="1" max="80" value="10"></label>
-      <label><span class="top"><span>Cost of one hour of staff time</span><b id="rv">$45</b></span><input type="range" id="r" min="15" max="150" step="5" value="45"></label>
-    </div>
-    <div class="res" aria-live="polite">
-      <div class="meta" style="font-size:15px">Every year, that is</div>
-      <div class="big" id="cy">$23,400</div>
-      <div><b style="font-weight:500" id="hy">520 hours</b> <span class="muted">of staff time</span></div>
-      <div class="meta" style="margin-top:12px">Simple maths on your own numbers</div>
-    </div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="head"><h2>How we work</h2></div>
-  <div class="steps">
-    <div class="step"><div class="n">01</div><h3>Free AI check-up</h3><p>45 minutes on where your team loses time and money</p></div>
-    <div class="step"><div class="n">02</div><h3>Pilot</h3><p>One agent on one workflow, with your data, in four to six weeks</p></div>
-    <div class="step"><div class="n">03</div><h3>Roll out</h3><p>More workflows and teams, once the pilot proves itself</p></div>
-    <div class="step"><div class="n">04</div><h3>Run it</h3><p>We monitor answers, costs and access every month</p></div>
-  </div>
-</div></section>
-
-<section id="pricing"><div class="wrap">
-  <div class="head"><h2>Fixed prices, agreed upfront</h2><p>Starting prices. Your quote follows the free check-up.</p></div>
-  <div class="seg" role="group" aria-label="Pricing type">
-    <button data-p="proj" aria-pressed="true">Projects</button>
-    <button data-p="run" aria-pressed="false">Managed services</button>
-  </div>
-  <div class="prices" id="prices"></div>
-  <p class="fine" id="fine"></p>
-</div></section>
-
-<section><div class="wrap">
-  <div class="head"><h2>Tools we work with</h2></div>
-  <ul class="tools"><li>Claude</li><li>OpenAI</li><li>Model Context Protocol</li><li>Microsoft Fabric</li><li>Power BI</li><li>Databricks</li><li>Python</li><li>SQL</li><li>Tableau</li></ul>
+  <p class="fine">Fixed prices agreed in writing before work starts. Model and cloud usage is billed at cost.</p>
 </div></section>
 
 <section id="about"><div class="wrap">
   <div class="about">
-    <div class="head" style="margin-bottom:0"><h2>Who’s behind it</h2><p>Turtle Data Labs is led by Shirish Patel. Every project has one US-based lead who answers for it, with build work done by our offshore delivery team.</p></div>
+    <div class="head" style="margin-bottom:0"><h2>Who’s behind it</h2><p>Turtle Data Labs is led by Shirish Patel. Every project has one US-based lead, with build work done by our offshore delivery team.</p></div>
     <ul>
-      <li><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Background in internal audit, forensic work and finance data</span></li>
-      <li><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Builds AI agents that do audit work, with a person approving each step</span></li>
-      <li><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Microsoft certified in Fabric analytics (DP-600) and data engineering (DP-700)</span></li>
-      <li><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MS in Business Analytics, DePaul University</span></li>
+      <li><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Builds AI agents with a person approving each step</span></li>
+      <li><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Background in audit, data engineering and analytics</span></li>
+      <li><svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Microsoft certified in Fabric (DP-600, DP-700) and MS in Business Analytics</span></li>
     </ul>
   </div>
 </div></section>
@@ -407,125 +379,84 @@ footer .services{display:flex;flex-wrap:wrap;gap:4px 24px}
   <div class="head"><h2>Common questions</h2></div>
   <div class="faq">
     <details><summary>Is our data safe with an AI agent?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" class="k-ink3" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>We sign a data agreement first, give the agent access only to what the workflow needs, and log what it reads and does.</p></details>
-    <details><summary>Will the agent act on its own?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" class="k-ink3" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Only where you allow it. By default it drafts and recommends, and a person approves anything that sends, pays or changes a record.</p></details>
-    <details><summary>Do we need new software?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" class="k-ink3" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Usually not. Agents connect to the systems you already use. If your data needs cleaning first, the check-up tells you how much.</p></details>
+    <details><summary>What if our problem is not in the catalogue?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" class="k-ink3" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>The catalogue shows common starting points. If a person can follow the steps, we can usually build an agent to help.</p></details>
+    <details><summary>Do we need new software?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" class="k-ink3" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Usually not. Agents connect to the tools you already use, such as email, Teams, your accounting system or CRM.</p></details>
     <details><summary>Who does the work?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" class="k-ink3" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>One US-based lead owns your project from start to finish. Build work is done with our offshore delivery team, which keeps prices fixed and fair.</p></details>
-    <details><summary>How do payments work?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" class="k-ink3" stroke-width="1.5" stroke-linecap="round"/></svg></summary><p>Half to start and half on delivery for projects. Managed services are billed monthly, and model and cloud usage is passed through at cost.</p></details>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
   <div class="close">
-    <div><h2>Find out where an agent would pay off first</h2><p>A free 45-minute AI check-up. You leave with one workflow to start with and what it would cost.</p></div>
-    <a href="#contact" class="btn btn-primary">Book a free AI check-up</a>
+    <div><h2>Tell us the problem</h2><p>A free 45-minute call. You leave with one workflow to start with and what it would cost.</p></div>
+    <a href="#contact" class="btn btn-primary">Book a free call</a>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>Turtle Data Labs, New Jersey</span><ul class="services" aria-label="Services"><li>AI agents</li><li>Data foundation</li><li>Automation</li><li>Dashboards</li></ul></div></footer>
+<footer><div class="wrap"><span>Turtle Data Labs, New Jersey</span><ul class="services" aria-label="Services"><li>AI agents</li><li>Data foundation</li><li>Automation</li><li>Managed services</li></ul></div></footer>
 
 <script>
 const $=id=>document.getElementById(id);
 const TICK='<svg class="ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.6c1.5 1.2 2.6 2.6 3.5 4.2C8.7 9.1 11.6 5.6 15.4 3.2" fill="none" class="k-accent" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const tbl=(head,rows)=>'<table><thead><tr>'+head.map((h,i)=>'<th'+(i?' class="n"':'')+'>'+h+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr'+(r.hot?' class="hot"':'')+'>'+r.c.map((c,i)=>'<td'+(i?' class="n"':'')+'>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
 
-// ---- Finance assistant demo (scripted, sample data from the dashboard demo) ----
-const CHATS={
-  margin:{q:"Why did our margin drop?",
+// ---- Agent demo: scripted, on one sample company (Northfield Supply Co.) ----
+const AG={
+  finance:{name:"Finance assistant",icon:"i-chart",q:"Why did our margin drop?",
     steps:["Read sales and cost records for three locations","Compared the last six months with the six before","Checked which costs moved"],
-    a:'<p class="lead">Margin fell from 28.3% to 27.7% over the last six months. Almost all of the drop is in Edison.</p>'+
-      '<table><thead><tr><th>Location</th><th class="n">Before</th><th class="n">Now</th></tr></thead><tbody>'+
-      '<tr><td>Newark</td><td class="n">28.4%</td><td class="n">29.9%</td></tr><tr class="hot"><td>Edison</td><td class="n">28.9%</td><td class="n">23.1%</td></tr><tr><td>Trenton</td><td class="n">27.3%</td><td class="n">29.3%</td></tr></tbody></table>'+
-      '<p>In Edison, costs rose 23.9% while sales rose 14.5%.</p>',
+    lead:"Margin fell from 28.3% to 27.7% over the last six months. Almost all of the drop is in Edison.",
+    table:tbl(["Location","Before","Now"],[{c:["Newark","28.4%","29.9%"]},{c:["Edison","28.9%","23.1%"],hot:1},{c:["Trenton","27.3%","29.3%"]}]),
     act:"Draft a note to the Edison manager",
     draft:"Hi,\n\nEdison's margin fell from 28.9% to 23.1% over the last six months. Costs grew 23.9% while sales grew 14.5%. Could we review the main cost lines together this week?\n\nThanks"},
-  twice:{q:"Did we pay anyone twice?",
-    steps:["Read 7 vendor payments from November","Matched vendor, date and amount","Checked each match against the invoices"],
-    a:'<p class="lead">Yes. Two payments look duplicated, $8,010 in total.</p>'+
-      '<table><thead><tr><th>Vendor</th><th>Paid twice on</th><th class="n">Amount</th></tr></thead><tbody>'+
-      '<tr class="hot"><td>Apex Freight</td><td>Nov 12</td><td class="n">$4,860</td></tr><tr class="hot"><td>Metro Pallet Co.</td><td>Nov 09</td><td class="n">$3,150</td></tr></tbody></table>',
-    act:"Draft refund requests",
-    draft:"Hi Apex Freight team,\n\nWe paid invoice INV-20931 for $4,860.00 twice on Nov 12. Please refund the second payment or credit it to our next invoice.\n\nThanks"},
-  chase:{q:"Who should we chase first?",
-    steps:["Read 11 unpaid customer invoices","Sorted by amount and days late","Picked those over 60 days"],
-    a:'<p class="lead">Four invoices are over 60 days late, $68,850 in total. Start with Castellan Hotels.</p>'+
-      '<table><thead><tr><th>Customer</th><th class="n">Days late</th><th class="n">Amount</th></tr></thead><tbody>'+
-      '<tr class="hot"><td>Castellan Hotels</td><td class="n">96</td><td class="n">$23,900</td></tr><tr><td>Harlow Bakery Group</td><td class="n">74</td><td class="n">$18,400</td></tr>'+
-      '<tr><td>Tri-County Movers</td><td class="n">68</td><td class="n">$15,300</td></tr><tr><td>Kessler Hardware</td><td class="n">88</td><td class="n">$11,250</td></tr></tbody></table>',
-    act:"Draft payment reminders",
-    draft:"Hi Castellan Hotels team,\n\nInvoice INV-4391 for $23,900.00 is now 96 days past due. Could you let us know when we can expect payment?\n\nThanks"}
+  sales:{name:"Pipeline agent",icon:"i-funnel",q:"Which deals might slip this month?",
+    steps:["Read 38 open deals in the pipeline","Checked the last contact on each","Flagged large deals that have gone quiet"],
+    lead:"Three deals worth $142,000 have had no contact for over two weeks.",
+    table:tbl(["Deal","Value","Quiet for"],[{c:["Castellan Hotels renewal","$64,000","19 days"],hot:1},{c:["Oakridge Fitness expansion","$46,000","16 days"]},{c:["Delmar Catering new order","$32,000","22 days"]}]),
+    act:"Draft check-in emails",
+    draft:"Hi Castellan Hotels team,\n\nIt has been a few weeks since we spoke about your renewal. Do you have 15 minutes this week to go over the proposal?\n\nThanks"},
+  support:{name:"Support triage agent",icon:"i-inbox",q:"What are customers complaining about?",
+    steps:["Read 126 support tickets from this week","Grouped them by topic","Compared with last week"],
+    lead:"Complaints about late deliveries from Edison jumped from 9 to 31 this week.",
+    table:tbl(["Topic","This week","Last week"],[{c:["Late deliveries, Edison","31","9"],hot:1},{c:["Invoice questions","18","16"]},{c:["Damaged boxes","12","14"]}]),
+    act:"Draft a note to the Edison team",
+    draft:"Hi team,\n\nLate-delivery complaints from Edison customers rose from 9 last week to 31 this week. Can we check what changed in dispatch and reply to the affected customers today?\n\nThanks"},
+  ops:{name:"Inventory agent",icon:"i-box",q:"What will run out of stock?",
+    steps:["Read stock levels for 140 products","Projected the next 30 days of orders","Checked supplier lead times"],
+    lead:"Two items will run out before new stock can arrive.",
+    table:tbl(["Item","Stock left","Supplier needs"],[{c:["Corrugated boxes","9 days","14 days"],hot:1},{c:["Packing tape","11 days","12 days"],hot:1},{c:["Kraft paper rolls","26 days","10 days"]}]),
+    act:"Draft purchase orders",
+    draft:"Hi Garden State Paper team,\n\nPlease confirm an order of 3,000 corrugated boxes (18x12x10) and 60 cases of packing tape, delivered to our Newark warehouse as soon as possible.\n\nThanks"}
 };
 let timers=[];
-function run(key){
+function run(key,instant){
   timers.forEach(clearTimeout);timers=[];
-  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===key));
-  const c=CHATS[key],box=$("convo");
-  box.innerHTML='<div class="q">'+c.q+'</div><ul class="steps-run" id="sr"></ul><div class="a" id="ans" hidden></div>';
-  const later=(fn,ms)=>timers.push(setTimeout(fn,RM?0:ms));
-  c.steps.forEach((s,i)=>later(()=>{$("sr").insertAdjacentHTML("beforeend",'<li class="fade">'+TICK+s+'</li>');},350*(i+1)));
-  later(()=>{const a=$("ans");a.innerHTML=c.a+'<div class="acts"><button class="btn btn-secondary btn-sm" id="draftBtn">'+c.act+'</button></div><div id="slot"></div>';a.hidden=false;a.classList.add("fade");
+  document.querySelectorAll(".agent [data-k]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===key));
+  const c=AG[key],box=$("convo");
+  box.innerHTML='<div class="agent-name"><svg class="ico" aria-hidden="true"><use href="#'+c.icon+'"/></svg>'+c.name+'</div><div class="q">'+c.q+'</div><ul class="steps-run" id="sr"></ul><div class="a" id="ans" hidden></div>';
+  const fast=instant||RM,later=(fn,ms)=>timers.push(setTimeout(fn,fast?0:ms));
+  c.steps.forEach((s,i)=>later(()=>{$("sr").insertAdjacentHTML("beforeend",'<li'+(fast?'':' class="fade"')+'>'+TICK+s+'</li>');},350*(i+1)));
+  later(()=>{const a=$("ans");a.innerHTML='<p class="lead">'+c.lead+'</p>'+c.table+'<div class="acts"><button class="btn btn-secondary btn-sm" id="draftBtn">'+c.act+'</button></div><div id="slot"></div>';a.hidden=false;if(!fast)a.classList.add("fade");
     $("draftBtn").onclick=()=>{$("draftBtn").disabled=true;$("slot").innerHTML='<div class="draft fade"><span class="note">Draft ready for your approval</span><pre>'+c.draft+'</pre><div class="acts"><button class="btn btn-primary btn-sm" id="ok">Approve and send</button><button class="btn btn-secondary btn-sm" id="no">Not now</button></div></div>';
       $("ok").onclick=()=>{$("slot").innerHTML='<p class="done fade">'+TICK+'Approved. In a real setup it is sent from your own email.</p>';};
       $("no").onclick=()=>{$("slot").innerHTML='<p class="note fade">Kept as a draft. Nothing was sent.</p>';$("draftBtn").disabled=false;};
     };
   },350*(c.steps.length+1));
 }
-document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>run(b.dataset.q));
-// The first answer is already in the page for readers without scripts; add its follow-up action.
-(function(){const a=document.querySelector("#convo .a");a.insertAdjacentHTML("beforeend",'<div class="acts"><button class="btn btn-secondary btn-sm" id="first">'+CHATS.margin.act+'</button></div>');$("first").onclick=()=>{run("margin");};})();
+document.querySelectorAll(".agent [data-k]").forEach(b=>b.onclick=()=>run(b.dataset.k));
+run("finance",true);
 
-// ---- Problem picker ----
-const P=[
- ["Margins","Margin is down, and someone spends a day finding out why","It finds the location and the costs behind the drop, then drafts the follow-up","Finance assistant","#top","Try it above"],
- ["Paying twice","Totals look fine while a duplicate bill slips through","It flags the duplicate before payment and asks you to approve a hold","Accounts payable agent","#try","Try the demo"],
- ["Late payments","A list of overdue invoices nobody has time to work","It ranks who to chase and drafts the reminders for you to send","Finance assistant","#top","Try it above"],
- ["Stock","You see the stockout after it has happened","It spots the risk early and drafts the purchase request","Inventory agent","#contact","Ask us about it"],
- ["Spending","An expense report shows totals, not the odd items","It investigates unusual spending and recommends what to do","Finance assistant","#contact","Ask us about it"],
- ["Audit","Testing controls means weeks of collecting evidence","It checks the evidence and drafts the testing conclusion for review","Audit and controls agent","#contact","Ask us about it"]
-];
-let pi=0;
-function drawP(){
-  $("chips").innerHTML=P.map((p,i)=>'<button aria-pressed="'+(i===pi)+'" data-i="'+i+'">'+p[0]+'</button>').join("");
-  $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{pi=+b.dataset.i;drawP();});
-  const p=P[pi];
-  $("p-today").textContent=p[1];$("p-with").textContent=p[2];$("p-fix").textContent=p[3];
-  const a=$("p-link");a.textContent=p[5];a.href=p[4];
-  a.onclick=p[4]==="#try"?()=>setDemo("invoice-reader/"):null;
-}
-drawP();
+// Catalogue items that point at the hero demo switch it to that team.
+document.querySelectorAll("a.item[data-k]").forEach(a=>a.addEventListener("click",()=>{closeMenu();run(a.dataset.k);}));
 
-// ---- Demo switcher ----
-function setDemo(src){$("demo").src=src;$("full").href=src;
-  document.querySelectorAll("[data-src]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===src));}
-document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>setDemo(b.dataset.src));
-document.querySelectorAll("[data-demo]").forEach(a=>a.addEventListener("click",()=>setDemo(a.dataset.demo)));
-
-// ---- Calculator ----
-function calc(){const h=+$("h").value,r=+$("r").value;$("hv").textContent=h;$("rv").textContent="$"+r;
-  $("hy").textContent=(h*52).toLocaleString("en-US")+" hours";$("cy").textContent="$"+(h*52*r).toLocaleString("en-US");}
-$("h").oninput=calc;$("r").oninput=calc;calc();
-
-// ---- Pricing ----
-const PR={
-  proj:[["AI check-up","45-minute call and a short plan with one workflow to start","Free","1 week",1],
-        ["Agent pilot","One agent on one workflow, connected to your data","From $6,000","4 to 6 weeks"],
-        ["Data foundation","Your systems cleaned and joined so agents can trust them","From $8,000","4 to 8 weeks"],
-        ["Dashboards and reporting","The numbers your team checks daily, on one screen","From $2,500","2 to 3 weeks"],
-        ["Roll-out","More workflows and teams after a successful pilot","Quoted after the pilot","Varies"]],
-  run:[["Managed AI assistant","Answers checked, knowledge kept current, questions handled","$750 a month","Monthly"],
-       ["Managed AI agent","Quality checks, error watch, workflow tuning and cost control","$1,500 a month","Monthly"],
-       ["Managed automation","Integrations kept working and exceptions handled","$1,000 a month","Monthly"],
-       ["Managed reporting","Dashboards kept accurate and new reports added","$1,500 a month","Monthly"],
-       ["Managed data platform","Pipelines, data quality and access reviews","$2,500 a month","Monthly"],
-       ["Managed AI and data","All of the above for one team","$4,000 a month","Monthly"]]
-};
-const FINE={proj:"Half to start, half on delivery.",run:"Model and cloud usage is billed separately, at cost."};
-function drawPr(k){
-  $("prices").innerHTML=PR[k].map(x=>'<div class="pr"><div class="name">'+(x[4]?TICK:'')+x[0]+'</div><div class="what">'+x[1]+'</div><div class="price">'+x[2]+(x[4]?'<span class="tag">Start here</span>':'')+'</div><div class="time">'+x[3]+'</div></div>').join("");
-  $("fine").textContent=FINE[k];
-  document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));
-}
-document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>drawPr(b.dataset.p));
-drawPr("proj");
+// ---- Agents menu: a copy of the catalogue, opened from the nav ----
+const btn=$("menuBtn"),mega=$("mega");
+$("megaCats").innerHTML=$("cats").innerHTML;
+$("megaCats").querySelectorAll("a.item[data-k]").forEach(a=>a.addEventListener("click",()=>{closeMenu();run(a.dataset.k);}));
+$("megaCats").querySelectorAll(".live").forEach(s=>s.remove());
+function closeMenu(){mega.hidden=true;btn.setAttribute("aria-expanded","false");}
+btn.onclick=e=>{e.stopPropagation();const open=mega.hidden;mega.hidden=!open;btn.setAttribute("aria-expanded",String(open));};
+document.addEventListener("click",e=>{if(!mega.hidden&&!mega.contains(e.target))closeMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mega.hidden){closeMenu();btn.focus();}});
 </script>
 </body>
 </html>
