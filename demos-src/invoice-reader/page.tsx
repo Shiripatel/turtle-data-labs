@@ -1,4 +1,4 @@
-// Turtle Data Labs demo: AI invoice reader for a made-up supply company.
+// Turtle Data Labs demo: accounts payable agent for a made-up supply company.
 // Built with Astryx components and rendered to ../../invoice-reader/index.html
 // with `npm run build:demos`. The three invoices and their results are
 // sample data with pre-set results; nothing is uploaded or sent anywhere.
@@ -143,7 +143,7 @@ export default function InvoiceReader() {
             <LayoutContent role="main" padding={6}>
               <VStack gap={6}>
                 <VStack gap={0.5}>
-                  <Heading level={2} accessibilityLevel={1}>AI invoice reader</Heading>
+                  <Heading level={2} accessibilityLevel={1}>Accounts payable agent</Heading>
                   <Text type="supporting" color="secondary">Northfield Supply Co. · accounts payable · sample invoices with pre-set results</Text>
                 </VStack>
 
