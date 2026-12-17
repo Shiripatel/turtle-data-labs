@@ -27,3 +27,7 @@ Shows how AI reads an invoice, fills in the fields and checks it against purchas
 ## How it is built
 
 Each page is a single HTML file with no build step and no outside libraries. Open any `index.html` in a browser to run it.
+
+## Credits
+
+The `.claude/skills/unslop` design skill is [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is copied unchanged from upstream commit 896748a.
