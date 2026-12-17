@@ -45,3 +45,5 @@ Shows how AI reads an invoice, fills in the fields and checks it against purchas
 The `.claude/skills/unslop` design skill is [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is copied unchanged from upstream commit 896748a.
 
 The `.claude/skills/hallmark` design skill is [Hallmark](https://github.com/nutlope/hallmark) by the Hallmark contributors, used under the MIT License (see `.claude/skills/hallmark/LICENSE`). It is copied unchanged from upstream commit 04977e1.
+
+The `.claude/skills/accessibility-engineering`, `.claude/skills/performance-optimization` and `.claude/skills/shipping-and-launch` skills come from [agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani, used under the MIT License (see the `LICENSE` file in each folder). They are copied unchanged from upstream commit 57d90c8. We use them to check accessibility, page speed and launch readiness before the site goes out to clients.

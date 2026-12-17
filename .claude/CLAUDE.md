@@ -7,6 +7,8 @@ This repo is served as-is by GitHub Pages, with no build step on the server.
 - `index.html` (the website) is plain single-file HTML. Do not rewrite it to the Astryx rules below unless asked.
 - The demos are Astryx pages: source in `demos-src/<demo>/page.tsx`, theme in `demos-src/shared/turtleTheme.ts`. Run `npm run build:demos` to render them into `dashboard/index.html` and `invoice-reader/index.html`, and commit both the source and the rendered files. Never edit the rendered HTML by hand.
 - The Astryx rules below apply to the demos and to any new React page.
+- Design: `unslop` and `hallmark` decide how pages look. Checks: `accessibility-engineering` (WCAG audit), `performance-optimization` (page speed) and `shipping-and-launch` (pre-launch checklist) check the live site before it goes to clients; they do not change the design direction.
+- The repo stays public: GitHub Pages on the free plan only serves public repos, so making it private takes the website offline.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.27 · 90+ components
